@@ -10,7 +10,10 @@ on:
 
 jobs:
   update_release_draft:
-    runs-on: ubuntu-latest
+    # Restrict the group to this publishing workflow before enabling it.
+    runs-on:
+      group: cuttlefish-release
+      labels: [self-hosted, cuttlefish, linux, release-publishing]
     steps:
       - name: Get version
         id: get_version
